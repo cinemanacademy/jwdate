@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>YourJWDate — For Mature Christian Brothers & Sisters</title>
+<style>
+  :root{
+    --bg:#0b0a12;--bg-2:#14111d;--bg-3:#1e1829;--card:#181323;--border:#362a44;--border-pink:#5a2a44;
+    --text:#f5ecf3;--muted:#b8a8c4;--accent:#ff4d88;--accent-2:#ff85a8;--gold:#e6c36a;--danger:#ff5a6e;--ok:#6ad6a0;
+    --correct:#3ecf8e;--wrong:#ff5a6e;
+    --shadow:0 10px 30px rgba(255,77,136,.15),0 4px 12px rgba(0,0,0,.5);
+    --font-display:'Brush Script MT','Lucida Handwriting','Apple Chancery',cursive;
+    --font-serif:'Times New Roman','Georgia',serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100%;font-size:15px;line-height:1.5;overflow-x:hidden}
+  body{background:radial-gradient(1000px 500px at 10% -10%,#2a1030 0%,transparent 60%),radial-gradient(900px 400px at 110% 10%,#1a0a2a 0%,transparent 60%),var(--bg)}
+  a{color:var(--accent-2);text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea,button{font-size:16px}
+  .container{max-width:1100px;margin:0 auto;padding:14px}
+  header.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#0b0a12 0%,#0b0a12ee 100%);border-bottom:1px solid var(--border-pink);backdrop-filter:blur(10px)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;max-width:1100px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:28px;color:var(--accent);letter-spacing:1px;text-shadow:0 0 20px rgba(255,77,136,.4);min-width:0}
+  .logo .logo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex-shrink:0}
+  .logo small{color:var(--muted);font-family:var(--font-serif);font-style:italic;font-size:12px;margin-left:6px}
+  .hamburger{display:none;background:transparent;border:1px solid var(--border-pink);color:var(--accent);padding:8px 12px;border-radius:10px;font-size:20px;min-width:44px;min-height:44px;flex-shrink:0}
+  .nav-desktop{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-desktop button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:600;font-family:var(--font-serif);min-height:44px}
+  .nav-desktop button.active,.nav-desktop button:hover{color:var(--text);background:var(--bg-3);border-color:var(--border-pink)}
+  @media(max-width:780px){.hamburger{display:flex;align-items:center;justify-content:center}.nav-desktop{display:none}.logo small{display:none}.logo{font-size:24px}}
+  .mobile-menu{position:fixed;top:0;right:0;height:100%;width:280px;max-width:85%;background:var(--bg-2);border-left:1px solid var(--border-pink);transform:translateX(100%);transition:transform .3s ease;z-index:100;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:-10px 0 40px rgba(0,0,0,.5)}
+  .mobile-menu.open{transform:translateX(0)}
+  .mobile-menu .menu-title{color:var(--accent);font-family:var(--font-display);font-size:22px;padding:8px 4px 14px;border-bottom:1px solid var(--border-pink);margin-bottom:8px}
+  .mobile-menu button{display:block;width:100%;background:transparent;border:1px solid var(--border);color:var(--text);padding:14px 16px;border-radius:10px;font-weight:600;text-align:left;font-family:var(--font-serif);font-size:16px;min-height:48px;transition:.2s}
+  .mobile-menu button:hover{background:var(--bg-3)}
+  .mobile-menu button.active{color:var(--accent);border-color:var(--border-pink);background:var(--bg-3)}
+  .mobile-menu .close-menu{align-self:flex-end;background:transparent;border:none;color:var(--muted);font-size:28px;padding:4px 12px;min-height:auto;width:auto}
+  .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;display:none;backdrop-filter:blur(2px)}
+  .menu-overlay.show{display:block}
+  .btn{background:linear-gradient(135deg,var(--accent) 0%,#ff6b9d 100%);color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:700;transition:.2s;min-height:44px;font-family:var(--font-serif);box-shadow:0 4px 12px rgba(255,77,136,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+  .btn:hover:not(:disabled){background:linear-gradient(135deg,#ff6b9d 0%,var(--accent) 100%);transform:translateY(-1px)}
+  .btn:disabled{opacity:.7;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border-pink);box-shadow:none}
+  .btn.ghost:hover:not(:disabled){background:var(--bg-3);border-color:var(--accent)}
+  .btn.danger{background:linear-gradient(135deg,var(--danger) 0%,#ff7a8a 100%)}
+  .btn.ok{background:linear-gradient(135deg,var(--ok) 0%,#8ae0b8 100%);color:#0b1a10}
+  .btn.sm{padding:8px 12px;font-size:14px;border-radius:10px;min-height:38px}
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;flex-shrink:0}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .progress-wrap{margin:14px 0}
+  .progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--accent-2);font-family:var(--font-serif);margin-bottom:6px;font-style:italic}
+  .progress-bar{height:8px;background:var(--bg-3);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 100%);transition:width .4s ease;border-radius:999px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:12px}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:780px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}.container{padding:10px}}
+  label{display:block;font-size:13px;color:var(--accent-2);margin:10px 0 6px;font-weight:600;font-family:var(--font-serif);font-style:italic}
+  input,select,textarea{width:100%;background:var(--bg-2);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:10px;outline:none;min-height:44px}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,77,136,.2)}
+  textarea{min-height:80px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:140px}
+  @media(max-width:600px){.row>*{min-width:100%}}
+  .hint{color:var(--muted);font-size:12px;margin-top:6px;font-family:var(--font-serif);font-style:italic}
+  .error{color:#ff8b9e;font-size:13px;margin-top:6px;font-weight:600}
+  .ok-msg{color:var(--ok);font-size:13px;margin-top:6px;font-weight:600}
+  .pwd-wrap{position:relative}
+  .pwd-wrap input{padding-right:48px}
+  .pwd-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--muted);cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:0}
+  .pwd-toggle:hover{color:var(--accent);background:var(--bg-3)}
+  .pwd-toggle svg{width:20px;height:20px}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:200;padding:12px;backdrop-filter:blur(6px)}
+  .modal-backdrop.show{display:flex}
+  .modal{position:relative;background:var(--card);border:1px solid var(--border-pink);border-radius:18px;max-width:560px;width:100%;padding:20px;box-shadow:var(--shadow);max-height:90vh;overflow:auto;animation:modalIn .3s ease}
+  @keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+  .modal h3{margin:0 0 8px 0;font-family:var(--font-serif);color:var(--accent);font-weight:700}
+  .modal p{color:var(--muted);line-height:1.6;font-family:var(--font-serif)}
+  .modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+  .don-x{position:absolute;top:10px;right:14px;background:transparent;border:none;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:10}
+  .don-x:hover{color:var(--accent);background:var(--bg-3)}
+  .slider-wrap{display:flex;align-items:center;gap:10px}
+  .slider-wrap input[type=range]{flex:1;accent-color:var(--accent);min-height:30px}
+  .slider-label{font-size:12px;color:var(--accent-2);min-width:110px;text-align:right;font-weight:700;font-family:var(--font-serif)}
+  .quiz-chip{background:var(--bg-3);border:2px solid var(--border);padding:14px 16px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--text);min-height:48px;display:flex;align-items:center;gap:10px;transition:all .25s ease;font-family:var(--font-serif);width:100%;text-align:left}
+  .quiz-chip:hover:not(.loading):not(.correct):not(.wrong){border-color:var(--accent);background:rgba(255,77,136,.08)}
+  .quiz-chip .chip-text{flex:1}
+  .quiz-chip .chip-indicator{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;opacity:0;transform:scale(.5);transition:all .3s ease}
+  .quiz-chip.loading{border-color:var(--accent);background:rgba(255,77,136,.1);cursor:wait}
+  .quiz-chip.loading .chip-indicator{opacity:1;transform:scale(1);background:transparent}
+  .quiz-chip.loading .chip-indicator .spinner{border-color:rgba(255,77,136,.3);border-top-color:var(--accent);width:18px;height:18px}
+  .quiz-chip.correct{border-color:var(--correct);background:linear-gradient(135deg,rgba(62,207,142,.15) 0%,rgba(62,207,142,.25) 100%);color:var(--correct);animation:pulseCorrect .6s ease}
+  .quiz-chip.correct .chip-indicator{opacity:1;transform:scale(1);background:var(--correct);color:#fff}
+  .quiz-chip.wrong{border-color:var(--wrong);background:linear-gradient(135deg,rgba(255,90,110,.12) 0%,rgba(255,90,110,.22) 100%);color:var(--wrong);animation:shakeWrong .4s ease}
+  .quiz-chip.wrong .chip-indicator{opacity:1;transform:scale(1);background:var(--wrong);color:#fff}
+  .quiz-chip .chip-pct{font-size:11px;font-weight:700;color:var(--accent-2);min-width:32px;text-align:right}
+  @keyframes pulseCorrect{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+  @keyframes shakeWrong{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .quiz-feedback{margin-top:12px;padding:10px 14px;border-radius:10px;font-family:var(--font-serif);font-weight:600;display:none;align-items:center;gap:8px}
+  .quiz-feedback.show{display:flex}
+  .quiz-feedback.correct{background:rgba(62,207,142,.12);color:var(--correct);border:1px solid var(--correct)}
+  .quiz-feedback.wrong{background:rgba(255,90,110,.12);color:var(--wrong);border:1px solid var(--wrong)}
+  .profile-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .profile-card:hover{border-color:var(--border-pink);transform:translateY(-2px)}
+  .profile-card .img-wrap{position:relative;aspect-ratio:1/1;background:#000}
+  .profile-card .img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-card .img-wrap .no-img{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted);font-size:14px;font-family:var(--font-serif);font-style:italic}
+  .profile-card .body{padding:12px}
+  .profile-card .name{font-weight:800;font-size:16px;font-family:var(--font-serif)}
+  .profile-card .meta{color:var(--muted);font-size:13px;margin-top:4px}
+  .profile-card .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .badge{background:var(--bg-3);border:1px solid var(--border);color:var(--muted);padding:3px 8px;border-radius:999px;font-size:11px}
+  .badge.gold{color:var(--gold);border-color:#3a2f14}
+  .badge.pink{color:var(--accent);border-color:var(--border-pink)}
+  .chat-wrap{display:grid;grid-template-columns:280px 1fr;gap:12px;min-height:520px}
+  @media(max-width:780px){.chat-wrap{grid-template-columns:1fr;min-height:calc(100vh - 140px)}.chat-list{max-height:240px}}
+  .chat-list{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:auto;max-height:560px}
+  .chat-item{padding:12px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:10px;align-items:center;min-height:64px}
+  .chat-item:hover,.chat-item.active{background:var(--bg-3)}
+  .chat-item .av{width:44px;height:44px;border-radius:50%;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);flex-shrink:0;border:1px solid var(--border-pink)}
+  .chat-item .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .chat-item .info{flex:1;min-width:0}
+  .chat-item .info .n{font-weight:700;font-size:14px;font-family:var(--font-serif)}
+  .chat-item .info .p{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-main{background:var(--card);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;min-height:400px}
+  .chat-head{padding:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chat-body{flex:1;padding:14px;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:200px}
+  .msg{max-width:80%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4;word-wrap:break-word}
+  .msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--accent) 0%,#ff6b9d 100%);color:#fff;border-bottom-right-radius:4px}
+  .msg.them{align-self:flex-start;background:var(--bg-3);color:var(--text);border-bottom-left-radius:4px;border:1px solid var(--border-pink)}
+  .msg.sys{align-self:center;color:var(--muted);font-size:12px;font-style:italic;background:transparent;font-family:var(--font-serif)}
+  .chat-input{border-top:1px solid var(--border);padding:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .chat-input textarea{flex:1;min-height:44px;max-height:120px}
+  .img-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  @media(max-width:600px){.img-grid{grid-template-columns:repeat(3,1fr)}}
+  .img-slot{aspect-ratio:1/1;background:var(--bg-2);border:2px dashed var(--border-pink);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;color:var(--accent);font-size:28px;transition:.2s}
+  .img-slot:hover{border-color:var(--accent);background:var(--bg-3)}
+  .img-slot img{width:100%;height:100%;object-fit:cover}
+  .img-slot .rm{position:absolute;top:4px;right:4px;background:var(--danger);color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:16px;font-weight:700;z-index:2}
+  .img-slot .req-tag{position:absolute;bottom:4px;left:4px;right:4px;background:rgba(0,0,0,.7);color:var(--accent-2);font-size:10px;padding:2px 4px;border-radius:6px;text-align:center;font-weight:700}
+  .section-title{font-size:20px;font-weight:700;margin:18px 0 10px;font-family:var(--font-serif);color:var(--accent);border-bottom:1px solid var(--border-pink);padding-bottom:6px}
+  @media(max-width:600px){.section-title{font-size:18px}}
+  .divider{height:1px;background:var(--border);margin:14px 0}
+  .pill{display:inline-block;background:var(--bg-3);border:1px solid var(--border-pink);padding:3px 10px;border-radius:999px;font-size:12px;color:var(--accent-2);font-family:var(--font-serif)}
+  .muted{color:var(--muted)}
+  .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .between{justify-content:space-between}
+  .small{font-size:12px}
+  .tag-row{display:flex;flex-direction:column;gap:8px}
+  .star{color:var(--accent);cursor:pointer;font-size:22px}
+  .star.off{color:#555}
+  .flag-btn{background:transparent;border:1px solid var(--danger);color:var(--danger);padding:8px 12px;border-radius:10px;font-size:13px;min-height:40px}
+  .flag-btn:hover{background:var(--danger);color:#fff}
+  .hero{background:radial-gradient(800px 300px at 10% -10%,rgba(255,77,136,.15) 0%,transparent 60%),radial-gradient(600px 300px at 110% 10%,rgba(230,195,106,.1) 0%,transparent 60%),var(--bg-2);border:1px solid var(--border-pink);border-radius:20px;padding:24px;margin-bottom:16px;text-align:center}
+  .hero h1{font-family:var(--font-display);font-size:44px;margin:0 0 8px 0;color:var(--accent);font-weight:400;text-shadow:0 0 30px rgba(255,77,136,.4)}
+  @media(max-width:600px){.hero h1{font-size:32px}.hero{padding:18px}}
+  .hero p{color:var(--muted);max-width:720px;line-height:1.6;font-family:var(--font-serif);font-size:16px;margin:0 auto}
+  .hero .hero-actions{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero .hero-actions .btn{width:100%;max-width:280px}
+  .sample-msgs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:300px;overflow:auto;padding-right:4px}
+  @media(max-width:600px){.sample-msgs{grid-template-columns:1fr}}
+  .sample-msg{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer;font-size:13px;color:var(--text);font-family:var(--font-serif);min-height:44px}
+  .sample-msg:hover{border-color:var(--accent)}
+  footer{color:var(--muted);text-align:center;padding:24px;font-size:12px;border-top:1px solid var(--border-pink);margin-top:24px;font-family:var(--font-serif);font-style:italic}
+  #globalFileInput{display:none}
+  .page-fade{animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:400px){.card{padding:12px;border-radius:14px}.hero{padding:14px;border-radius:16px}.btn{padding:10px 14px;font-size:14px}.btn.sm{padding:7px 10px;font-size:13px}.modal{padding:16px;border-radius:14px}.section-title{font-size:16px;margin:14px 0 8px}.profile-card .name{font-size:15px}.chat-head{padding:10px}.chat-body{padding:10px}}
+  html{overflow-x:hidden}
+  img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><div class="dot"></div><div class="logo-text">YourJWDate <small>— mature Christian brothers & sisters</small></div></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">&#9776;</button>
+    <nav class="nav-desktop" id="nav"></nav>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenuBtn">&times;</button>
+  <div class="menu-title">Menu</div>
+  <div id="mobileNav"></div>
+</div>
+<main class="container" id="app"></main>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalBox"></div></div>
+<input type="file" id="globalFileInput" accept="image/*" capture="environment"/>
+<footer>YourJWDate &copy; 2026 &mdash; A personal project. Not affiliated with the Christian congregation of Jehovah's Witnesses.</footer>
+
+<script>
+"use strict";
+var LS_KEY="yourjwdate_db_v8";var SESSION_KEY="yourjwdate_session_v8";
+function loadDB(){try{var raw=localStorage.getItem(LS_KEY);if(!raw)return{users:[],messages:{},flags:[],contacts:{}};var db=JSON.parse(raw);db.users=db.users||[];db.messages=db.messages||{};db.flags=db.flags||[];db.contacts=db.contacts||{};return db;}catch(e){return{users:[],messages:{},flags:[],contacts:{}};}}
+function saveDB(db){try{localStorage.setItem(LS_KEY,JSON.stringify(db));}catch(e){alert("Storage full. Try smaller photos.");}}
+function getSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null");}catch(e){return null;}}
+function setSession(u){localStorage.setItem(SESSION_KEY,JSON.stringify({id:u.id}));}
+function clearSession(){localStorage.removeItem(SESSION_KEY);}
+var DB=loadDB();
+
+function uid(){return "u_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function ageFromDob(dob){if(!dob)return "";var b=new Date(dob);var n=new Date();var a=n.getFullYear()-b.getFullYear();var m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a;}
+function initials(name){return (name||"?").trim().split(/\s+/).map(function(s){return s[0];}).slice(0,2).join("").toUpperCase();}
+
+var CRYPTO_OK = !!(window.crypto && window.crypto.subtle);
+function u8ToB64(u8){var bin="";for(var i=0;i<u8.length;i++)bin+=String.fromCharCode(u8[i]);return btoa(bin);}
+function b64ToU8(b64){var str=atob(b64);var u8=new Uint8Array(str.length);for(var i=0;i<str.length;i++)u8[i]=str.charCodeAt(i);return u8;}
+function getKey(id1,id2){var ids=[id1,id2].sort().join("|");return crypto.subtle.digest("SHA-256",new TextEncoder().encode(ids)).then(function(k){return crypto.subtle.importKey("raw",k,{name:"AES-GCM"},false,["encrypt","decrypt"]);});}
+function encryptMessage(text,id1,id2){if(!CRYPTO_OK)return Promise.resolve(text);return getKey(id1,id2).then(function(key){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(text)).then(function(buf){var c=new Uint8Array(iv.length+buf.byteLength);c.set(iv);c.set(new Uint8Array(buf),iv.length);return u8ToB64(c);});}).catch(function(){return text;});}
+function decryptMessage(data,id1,id2){if(!CRYPTO_OK)return Promise.resolve(data);return getKey(id1,id2).then(function(key){var c=b64ToU8(data);var iv=c.slice(0,12);var body=c.slice(12);return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,body).then(function(buf){return new TextDecoder().decode(buf);});}).catch(function(){return "[message]";});}
+
+function setBtnLoading(btn,loading,label){if(!btn)return;if(loading){btn.dataset.oh=btn.innerHTML;btn.disabled=true;if(label)btn.innerHTML='<span class="spinner"></span> '+label;}else{btn.disabled=false;if(btn.dataset.oh)btn.innerHTML=btn.dataset.oh;}}
+function withProgress(task,onProgress){return new Promise(function(resolve){var p=0;var iv=setInterval(function(){p+=Math.random()*18+8;if(p>=95){p=95;clearInterval(iv);}if(onProgress)onProgress(Math.floor(p));},60);setTimeout(function(){clearInterval(iv);if(onProgress)onProgress(100);var r;try{r=task();}catch(e){r={error:e.message};}setTimeout(function(){resolve(r);},120);},350);});}
+
+var modalBackdrop=document.getElementById("modalBackdrop");var modalBox=document.getElementById("modalBox");
+function openModal(html,onReady){modalBox.innerHTML=html;modalBackdrop.classList.add("show");if(onReady)onReady(modalBox);}
+function closeModal(){modalBackdrop.classList.remove("show");modalBox.innerHTML="";}
+modalBackdrop.addEventListener("click",function(e){if(e.target===modalBackdrop)closeModal();});
+function confirmDialog(title,body,onYes,yesLabel,noLabel){yesLabel=yesLabel||"Yes";noLabel=noLabel||"Cancel";openModal('<h3>'+esc(title)+'</h3><p>'+body+'</p><div class="actions"><button class="btn ghost" id="mNo">'+esc(noLabel)+'</button><button class="btn" id="mYes">'+esc(yesLabel)+'</button></div>');document.getElementById("mNo").onclick=closeModal;document.getElementById("mYes").onclick=function(){closeModal();if(onYes)onYes();};}
+function alertDialog(title,body,btnLabel,onClose){btnLabel=btnLabel||"OK";openModal('<h3>'+esc(title)+'</h3><p>'+body+'</p><div class="actions"><button class="btn" id="mOk">'+esc(btnLabel)+'</button></div>');document.getElementById("mOk").onclick=function(){closeModal();if(onClose)onClose();};}
+
+var EYE_OPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYE_CLOSED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+function makePasswordField(id,ph){return '<div class="pwd-wrap"><input type="password" id="'+id+'" placeholder="'+(ph||"")+'" autocomplete="off"/><button type="button" class="pwd-toggle" data-target="'+id+'">'+EYE_OPEN+'</button></div>';}
+function bindPasswordToggles(root){(root||document).querySelectorAll(".pwd-toggle").forEach(function(btn){btn.onclick=function(){var input=document.getElementById(btn.dataset.target);if(!input)return;if(input.type==="password"){input.type="text";btn.innerHTML=EYE_CLOSED;}else{input.type="password";btn.innerHTML=EYE_OPEN;}};});}
+
+var POPUPS=[
+ {title:"Important Notice",body:"Questions asked on this site are questions that only JWs can answer. This is intentional since this platform is only for baptized JWs. If you are a non-JW, please visit our official website <b>JW.org</b> and request a free home Bible Study.",btn:"I understand"},
+ {title:"Welcome to YourJWDate",body:"This website is majorly to help brothers and sisters looking for a mate to connect easily. <br><br><b>Important:</b> After marriage, or if you have already entered a serious relationship, or if you are married &mdash; please <b>delete your account</b> or change your status to <i>married</i>. If you are flagged by someone else as married or removed, you will be notified to confirm, after which your account might be suspended until resolved.",btn:"I understand"},
+ {title:"Important Notice",body:"If you are currently <b>removed (disfellowshipped)</b> from the congregation, please <b>do not register</b> for now.",btn:"I understand"},
+ {title:"Important Notice",body:"If you are an <b>unbaptized publisher</b>, please <b>do not register</b> for now.",btn:"I understand"},
+ {title:"Important Notice",body:"If you are so young and not yet ready to date and haven't passed the bloom of your youth, please <b>do not register</b> on this site for now.",btn:"I understand"},
+ {title:"Conscience Check",body:"If your conscience would not allow you to use this site, please <b>do not register</b>.",btn:"I understand"},
+ {title:"Mature Christians Only",body:"This site is only for <b>mature Christian brothers and sisters</b> looking for a mate. This is a personal website and in no way connects with any activity or the knowledge of brothers taking the lead.",btn:"I understand"}
+];
+function runPopups(i,done){i=i||0;if(i>=POPUPS.length){done();return;}var p=POPUPS[i];alertDialog(p.title,p.body,p.btn,function(){runPopups(i+1,done);});}
+
+var QUIZ=[
+ {q:"What year did Jehovah's Witnesses start using the name 'Jehovah's Witnesses' and where?",correct:"1931 at Ohio",options:["1931 at Ohio","1945 at New York","1920 at Pennsylvania","1960 at London"]},
+ {q:"What is the 2026 yearly scripture (displayed at meetings)?",correct:'"Happy are those conscious of their spiritual need." - Matthew 5:3',options:['"Happy are those conscious of their spiritual need." - Matthew 5:3','"Trust in Jehovah with all your heart." - Proverbs 3:5','"Be courageous and strong." - Joshua 1:9','"Jehovah is my shepherd." - Psalm 23:1']},
+ {q:"Which of these is a member of the Governing Body?",correct:"Stephen Lett",options:["Stephen Lett","John Smith","Paul Johnson","Mark Williams"]},
+ {q:"What book is being considered in the Congregation Bible Study (CBS)?",correct:"Be Courageous",options:["Be Courageous","Draw Close to Jehovah","Keep Yourselves in God's Love","Organized to Do Jehovah's Will"]},
+ {q:"What is the theme of Song 151?",correct:"He Will Call",options:["He Will Call","He Will Listen","He Will Lead","He Will Provide"]}
+];
+function runQuiz(onPass,onFail){
+  var step=0;
+  function renderQuestion(){
+    if(step>=QUIZ.length){closeModal();alertDialog("Quiz Passed!","You have successfully answered all questions. Proceeding to account creation...","Continue",function(){state.regStep=1;render();});return;}
+    var q=QUIZ[step];var overallPct=Math.round((step/QUIZ.length)*100);
+    var optsHtml=q.options.map(function(o,i){return '<button type="button" class="quiz-chip" data-i="'+i+'"><span class="chip-indicator"></span><span class="chip-text">'+esc(o)+'</span><span class="chip-pct"></span></button>';}).join("");
+    openModal('<h3>JW Knowledge Check</h3><div class="progress-wrap"><div class="progress-label"><span>Question '+(step+1)+' of '+QUIZ.length+'</span><span id="qPct">'+overallPct+'%</span></div><div class="progress-bar"><div class="progress-fill" id="qBar" style="width:'+overallPct+'%"></div></div></div><p style="margin-top:14px"><b>'+esc(q.q)+'</b></p><div class="tag-row" id="quizOpts" style="margin-top:12px">'+optsHtml+'</div><div class="quiz-feedback" id="quizFeedback"></div><div class="actions" style="margin-top:16px"><button class="btn ghost" id="qCancel">Cancel</button></div>');
+    var feedback=document.getElementById("quizFeedback");var answered=false;
+    document.querySelectorAll("#quizOpts .quiz-chip").forEach(function(chip){
+      chip.onclick=function(){
+        if(answered)return;answered=true;
+        var idx=+chip.dataset.i;var isCorrect=q.options[idx]===q.correct;
+        document.querySelectorAll("#quizOpts .quiz-chip").forEach(function(c){c.style.pointerEvents="none";});
+        chip.classList.add("loading");chip.querySelector(".chip-indicator").innerHTML='<span class="spinner"></span>';
+        var pct=0;var pctEl=chip.querySelector(".chip-pct");
+        var li=setInterval(function(){
+          pct+=Math.floor(Math.random()*20)+15;if(pct>100)pct=100;pctEl.textContent=pct+"%";
+          if(pct>=100){clearInterval(li);chip.classList.remove("loading");chip.querySelector(".chip-pct").textContent="";
+            if(isCorrect){chip.classList.add("correct");chip.querySelector(".chip-indicator").innerHTML="&#10003;";feedback.className="quiz-feedback show correct";feedback.innerHTML='<span style="font-size:20px">&#10003;</span><span>Correct! Moving to next question...</span>';var np=Math.round(((step+1)/QUIZ.length)*100);document.getElementById("qBar").style.width=np+"%";document.getElementById("qPct").textContent=np+"%";setTimeout(function(){step++;renderQuestion();},1200);}
+            else{chip.classList.add("wrong");chip.querySelector(".chip-indicator").innerHTML="&#10007;";feedback.className="quiz-feedback show wrong";feedback.innerHTML='<span style="font-size:20px">&#10007;</span><span>Incorrect. Please try another answer.</span>';setTimeout(function(){answered=false;document.querySelectorAll("#quizOpts .quiz-chip").forEach(function(c){if(!c.classList.contains("wrong"))c.style.pointerEvents="auto";});},600);}
+          }
+        },80);
+      };
+    });
+    document.getElementById("qCancel").onclick=function(){closeModal();onFail();};
+  }
+  renderQuestion();
+}
+
+function showDonationPopup(onProceed){
+  var detailsText = "Moniepoint\nAccount: 8138959544\nName: cineman Academy / Hunjo Samuel";
+  openModal(
+    '<button class="don-x" id="donX" aria-label="Close">&times;</button>' +
+    '<h3>Support Our Mission</h3>' +
+    '<p>As we try to connect single brothers and sisters together, you can support those working on the site in keeping it free, by making a voluntary Donation.</p>' +
+    '<div class="card" id="donDetailsCard" style="background:var(--bg-2);border:1px solid var(--border-pink);margin:12px 0;padding:14px;text-align:center;display:none;">' +
+      '<div style="font-family:var(--font-serif);font-size:16px;color:var(--accent);font-weight:bold">Bank: Moniepoint</div>' +
+      '<div style="font-size:22px;font-weight:800;color:var(--text);margin:8px 0;letter-spacing:1px">8138959544</div>' +
+      '<div style="font-size:14px;color:var(--muted)">cineman Academy / Hunjo Samuel</div>' +
+    '</div>' +
+    '<div id="donCopyArea" style="text-align:center;margin:14px 0;">' +
+      '<button class="btn" id="donCopyBtn">Copy Account Details</button>' +
+      '<div id="donCopyMsg" class="ok-msg" style="display:none;margin-top:8px;">Copied! Details revealed below.</div>' +
+    '</div>' +
+    '<p class="small muted">Thank you for your generosity in keeping this platform free!</p>' +
+    '<div class="actions">' +
+      '<button class="btn ghost" id="donClose">Close</button>' +
+      '<button class="btn" id="donProceed" style="display:none;">Proceed to Message</button>' +
+    '</div>',
+    function(){
+      document.getElementById("donX").onclick = closeModal;
+      document.getElementById("donClose").onclick = closeModal;
+      document.getElementById("donCopyBtn").onclick = function(){
+        var btn = document.getElementById("donCopyBtn");
+        var msg = document.getElementById("donCopyMsg");
+        var details = document.getElementById("donDetailsCard");
+        var proceed = document.getElementById("donProceed");
+        var copyText = function(){
+          if(navigator.clipboard && navigator.clipboard.writeText){return navigator.clipboard.writeText(detailsText);}
+          var ta = document.createElement("textarea");ta.value = detailsText;ta.style.position = "fixed";ta.style.opacity = "0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);return Promise.resolve();
+        };
+        setBtnLoading(btn, true, "Copying");
+        copyText().then(function(){
+          setBtnLoading(btn, false);btn.style.display = "none";msg.style.display = "block";details.style.display = "block";proceed.style.display = "inline-flex";
+        }).catch(function(){
+          setBtnLoading(btn, false);msg.textContent = "Could not copy automatically. Please copy manually.";msg.style.display = "block";details.style.display = "block";proceed.style.display = "inline-flex";
+        });
+      };
+      document.getElementById("donProceed").onclick = function(){ closeModal(); if(onProceed) onProceed(); };
+    }
+  );
+}
+
+var SECURITY_QUESTIONS=["What was the name of your first pet?","What street did you grow up on?","What is your mother's maiden name?","What was the make of your first car?","What was your childhood nickname?","In what city were you born?","What is the name of your favorite teacher?","What was the name of your first school?","What is your oldest sibling's middle name?","What was the last name of your first boss?","What is your maternal grandmother's first name?","What is your paternal grandmother's first name?","What was the name of your first stuffed animal?","What was the model of your first phone?","What is the name of the hospital where you were born?","What was your favorite food as a child?","What was the first album you bought?","What was the first concert you attended?","What is your father's middle name?","What is the name of your favorite childhood friend?","What was the first movie you saw in a cinema?","What is your youngest sibling's middle name?","What was the color of your first bicycle?","What is the name of the first congregation you attended regularly?","What was the first book you read by yourself?","What is the name of your favorite aunt or uncle?","What was the first dish you learned to cook?","What was your first job?","What was the name of your first roommate?","What is the name of the first elder who baptized you?","What was the first song you learned to play?","What was the first language you learned to read?","What was the first country you visited?","What was the name of your first crush?","What was the first thing you saved money to buy?"];
+var COUNTRIES=["Nigeria","Ghana","Kenya","South Africa","United States","United Kingdom","Canada","Australia","India","Philippines","Brazil","Mexico","Germany","France","Spain","Portugal","Italy","Netherlands","Belgium","Ireland","Jamaica","Trinidad and Tobago","Zambia","Zimbabwe","Malawi","Tanzania","Uganda","Rwanda","Cameroon","Ivory Coast","Senegal","Mali","Niger","Chad","Ethiopia","Eritrea","Somalia","Sudan","Egypt","Morocco","Algeria","Tunisia","Libya","Angola","Mozambique","Botswana","Namibia","Lesotho","Eswatini","Fiji","Samoa","Tonga","Papua New Guinea","Solomon Islands","Vanuatu","Japan","South Korea","China","Indonesia","Malaysia","Singapore","Thailand","Vietnam","Cambodia","Laos","Myanmar","Bangladesh","Pakistan","Sri Lanka","Nepal","Iran","Iraq","Saudi Arabia","Jordan","Lebanon","Israel","Turkey","Russia","Ukraine","Poland","Czechia","Hungary","Romania","Bulgaria","Serbia","Croatia","Greece","Sweden","Norway","Denmark","Finland","Iceland","Switzerland","Austria","Argentina","Chile","Colombia","Peru","Venezuela","Ecuador","Bolivia","Uruguay","Paraguay","Costa Rica","Panama","Honduras","Guatemala","El Salvador","Nicaragua","Cuba","Haiti","Dominican Republic","Bahamas","Barbados"];
+var SAMPLE_MESSAGES=["Hello! I noticed your profile and wanted to say hi.","Greetings in the truth! How has your week been?","I enjoyed reading your profile. May I ask what you value most in a mate?","Do you serve regularly at the Kingdom Hall near you?","What is your current privilege of service?","How long have you been baptized?","What part of the ministry do you enjoy most?","Are you open to relocating for the right mate?","What are your goals in the truth?","Do you participate in auxiliary pioneering when you can?","What is your favorite scripture right now?","Have you ever served at a convention as a volunteer?","What do you like to do in your spare time?","Do you enjoy cooking, or are you still learning?","What is your favorite song from our songbook?","Would you describe yourself as more introverted or outgoing?","How do you usually spend your weekends?","Are you close with your family?","What is the most important quality you look for in a mate?","How do you handle disagreements?","What is your view on entertainment and media?","Do you enjoy field service with the congregation?","Have you ever been on a theocratic school assignment abroad?","What is your dream assignment in the truth?","Would you be comfortable sharing your contact details after a few messages?","Are you currently dating with marriage in view?","How do you feel about using this platform to find a mate?","Would you be open to a video call after we exchange a few messages?","What does a balanced theocratic life look like to you?","If you're comfortable, may I request your contact details to continue our conversation?"];
+var OPT={youAre:["Brother","Sister"],lookingFor:["Marriage","Friendship (theocratic)","Not sure yet"],haveChildren:["No","Yes, living with me","Yes, grown / not with me"],wantChildren:["Yes","No","Open to discussion"],diet:["Omnivore","Vegetarian","Vegan","Halal","Kosher","Other"],smoking:["Never","Former","Occasionally","Regularly"],drinking:["Never","Occasionally (social)","Former","Regularly"],education:["None","Primary","Secondary","High School","Some College","Bachelor's","Master's","Doctorate","Other"],occupationList:["Student","Employed","Self-employed","Ministerial Servant","Elder","Pioneer","Special Pioneer","Bethelite","Missionary","Unemployed","Retired","Other"],ethnicity:["African","African American","Afro-Caribbean","Asian","Caucasian","Hispanic/Latino","Middle Eastern","Mixed","Pacific Islander","Other"],religion:["Jehovah's Witness (baptized)","Jehovah's Witness (unbaptized - not eligible)","Other (not eligible)"],servingAs:["Publisher","Ministerial Servant","Elder","Pioneer","Special Pioneer","Bethelite","Missionary"],relationshipStatus:["Single","Widowed","Divorced (eligible)","Engaged","Married (not eligible)"],gender:["Male","Female"],height:["Under 5'0","5'0 - 5'3","5'4 - 5'6","5'7 - 5'9","5'10 - 6'0","6'1 - 6'3","Over 6'3"],bodyType:["Slim","Athletic","Average","Curvy","Muscular","Heavy","Other"],looks:["Very Attractive","Attractive","Average","Below Average"],hairColor:["Black","Brown","Blonde","Red","Auburn","Gray","White","Bald","Other"],eyeColor:["Brown","Black","Blue","Green","Hazel","Gray","Other"],income:["Any","On Welfare/Benefits","Struggling","Enough","Comfortable","Wealthy"],importance:["Not important","Moderately important","Very important","Decidedly important","Non-negotiable"]};
+
+var state={view:"home",auth:false,me:null,viewingProfile:null,chatWith:null,regStep:0,regData:{}};
+
+function render(){
+  try{
+    if(state.auth&&!state.me){clearSession();state.auth=false;state.view="home";}
+    renderNav();
+    var app=document.getElementById("app");
+    app.classList.remove("page-fade");void app.offsetWidth;app.classList.add("page-fade");
+    if(!state.auth){
+      if(state.view==="register")return renderRegister(app);
+      if(state.view==="forgot")return renderForgot(app);
+      return renderLanding(app);
+    }
+    if(!state.me){state.auth=false;state.view="home";return renderLanding(app);}
+    if(state.view==="browse")return renderBrowse(app);
+    if(state.view==="profile")return renderProfileView(app);
+    if(state.view==="messages")return renderMessages(app);
+    if(state.view==="me")return renderMe(app);
+    if(state.view==="settings")return renderSettings(app);
+    return renderHome(app);
+  }catch(err){
+    console.error("Render error:",err);
+    var app=document.getElementById("app");
+    app.innerHTML='<div class="card"><div class="section-title">Something went wrong</div><p class="muted">'+esc(err.message)+'</p><button class="btn" onclick="location.reload()">Reload</button></div>';
+  }
+}
+
+function renderNav(){
+  var nav=document.getElementById("nav");var mobileNav=document.getElementById("mobileNav");var html;
+  if(!state.auth){html='<button data-v="home" class="'+(state.view==="home"?"active":"")+'">Home</button><button data-v="login" class="'+(state.view==="login"?"active":"")+'">Login</button><button data-v="register" class="'+(state.view==="register"?"active":"")+'">Register</button><button data-v="forgot" class="'+(state.view==="forgot"?"active":"")+'">Forgot</button>';}
+  else{html='<button data-v="home" class="'+(state.view==="home"?"active":"")+'">Home</button><button data-v="browse" class="'+(state.view==="browse"?"active":"")+'">Browse</button><button data-v="messages" class="'+(state.view==="messages"?"active":"")+'">Messages</button><button data-v="me" class="'+(state.view==="me"?"active":"")+'">My Profile</button><button data-v="settings" class="'+(state.view==="settings"?"active":"")+'">Settings</button><button id="logoutBtn" class="ghost">Logout</button>';}
+  nav.innerHTML=html;mobileNav.innerHTML=html;
+  function bind(root){root.querySelectorAll("button[data-v]").forEach(function(b){b.onclick=function(){var v=b.dataset.v;if(v==="login"){openLoginPopup();return;}state.view=v;closeMobileMenu();render();};});var lo=root.querySelector("#logoutBtn");if(lo)lo.onclick=function(){setBtnLoading(lo,true,"Logging out");setTimeout(function(){clearSession();state.auth=false;state.me=null;state.view="home";closeMobileMenu();render();},300);};}
+  bind(nav);bind(mobileNav);
+}
+
+var hamburgerBtn=document.getElementById("hamburgerBtn");var mobileMenu=document.getElementById("mobileMenu");var menuOverlay=document.getElementById("menuOverlay");var closeMenuBtn=document.getElementById("closeMenuBtn");
+function openMobileMenu(){mobileMenu.classList.add("open");menuOverlay.classList.add("show");}
+function closeMobileMenu(){mobileMenu.classList.remove("open");menuOverlay.classList.remove("show");}
+hamburgerBtn.onclick=openMobileMenu;closeMenuBtn.onclick=closeMobileMenu;menuOverlay.onclick=closeMobileMenu;
+
+function openLoginPopup(){
+  openModal('<h3>Login to YourJWDate</h3><p>Enter your credentials to continue.</p><label>Username or Email</label><input type="text" id="lpUser" placeholder="your username or email" autocomplete="username"/><label>Password</label>'+makePasswordField("lpPass","your password")+'<div id="lpMsg" class="error"></div><div class="actions" style="margin-top:16px"><button class="btn ghost" id="lpForgot">Forgot?</button><button class="btn ghost" id="lpCancel">Cancel</button><button class="btn" id="lpLogin">Login</button></div>',function(){
+    bindPasswordToggles(modalBox);
+    document.getElementById("lpCancel").onclick=closeModal;
+    document.getElementById("lpForgot").onclick=function(){closeModal();state.view="forgot";render();};
+    var doLogin=function(){var u=document.getElementById("lpUser").value.trim();var p=document.getElementById("lpPass").value;var msg=document.getElementById("lpMsg");var btn=document.getElementById("lpLogin");if(!u||!p){msg.textContent="Please enter both fields.";return;}setBtnLoading(btn,true,"Verifying");withProgress(function(){var user=DB.users.find(function(x){return (x.username||"").toLowerCase()===u.toLowerCase()||(x.email||"").toLowerCase()===u.toLowerCase();});if(!user)return{error:"No account found."};if(user.password!==p)return{error:"Incorrect password."};if(user.suspended)return{error:"This account is suspended pending review."};return{user:user};},function(pct){btn.innerHTML='<span class="spinner"></span> '+pct+"%";}).then(function(res){setBtnLoading(btn,false);if(res.error){msg.textContent=res.error;return;}state.auth=true;state.me=res.user;setSession(res.user);state.view="home";closeModal();render();});};
+    document.getElementById("lpLogin").onclick=doLogin;
+    document.getElementById("lpPass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
+    document.getElementById("lpUser").focus();
+  });
+}
+
+function renderLanding(app){
+  app.innerHTML='<div class="hero"><h1>YourJWDate</h1><p>A private, dark-themed platform for <b>mature, baptized Jehovah\'s Witness</b> brothers and sisters who are prayerfully looking for a marriage mate. Browse profiles, exchange a few messages, and request contact details &mdash; by mutual agreement only.</p><div class="hero-actions"><button class="btn" id="goReg">Create Account</button><button class="btn ghost" id="goLogin">Login</button></div><div class="hint" style="margin-top:14px">By using this site you confirm you are a baptized publisher in good standing, past the bloom of youth, and genuinely seeking a mate.</div></div>';
+  document.getElementById("goReg").onclick=function(){state.view="register";render();};
+  document.getElementById("goLogin").onclick=function(){openLoginPopup();};
+}
+
+function renderForgot(app){
+  app.innerHTML='<div class="card"><div class="section-title" style="margin-top:0">Forgot Password / Username</div><p class="muted">Enter your email or username. Then answer your 3 security questions correctly to reset your password.</p><label>Email or Username</label><input type="text" id="fgUser" placeholder="your email or username"/><div class="flex" style="margin-top:12px"><button class="btn ghost" id="fgBack">Back</button><button class="btn" id="fgNext">Next</button></div><div id="fgMsg" class="error"></div></div>';
+  document.getElementById("fgBack").onclick=function(){state.view="home";render();};
+  document.getElementById("fgNext").onclick=function(){var btn=document.getElementById("fgNext");var v=document.getElementById("fgUser").value.trim();setBtnLoading(btn,true,"Searching");withProgress(function(){var user=DB.users.find(function(x){return (x.username||"").toLowerCase()===v.toLowerCase()||(x.email||"").toLowerCase()===v.toLowerCase();});return user?{user:user}:{error:"No account found."};},function(pct){btn.innerHTML='<span class="spinner"></span> '+pct+"%";}).then(function(res){setBtnLoading(btn,false);if(res.error){document.getElementById("fgMsg").textContent=res.error;return;}openSecurityReset(res.user);});};
+}
+function openSecurityReset(user){
+  var qs=(user.securityQuestions||[]).slice(0,3);
+  if(qs.length<3){var pool=SECURITY_QUESTIONS.slice().sort(function(){return Math.random()-.5;}).slice(0,3-qs.length);qs=qs.concat(pool.map(function(q){return{question:q,answer:""};}));}
+  var html='<h3>Answer your 3 security questions</h3><p class="muted small">For: '+esc(user.name||user.username)+'</p>';
+  qs.forEach(function(q,i){html+='<label>'+esc(q.question)+'</label><input type="text" id="sq'+i+'" placeholder="Your answer"/>';});
+  html+='<div id="sqMsg" class="error"></div><div class="actions"><button class="btn ghost" id="sqCancel">Cancel</button><button class="btn" id="sqOk">Verify &amp; Reset</button></div>';
+  openModal(html);
+  document.getElementById("sqCancel").onclick=closeModal;
+  document.getElementById("sqOk").onclick=function(){var ok=true;qs.forEach(function(q,i){var val=document.getElementById("sq"+i).value.trim().toLowerCase();if(!q.answer||val!==q.answer.toLowerCase())ok=false;});if(!ok){document.getElementById("sqMsg").textContent="One or more answers are incorrect.";return;}
+    openModal('<h3>Set a new password</h3><label>New Password</label>'+makePasswordField("np1","new password")+'<label>Confirm Password</label>'+makePasswordField("np2","confirm password")+'<div id="npMsg" class="error"></div><div class="actions"><button class="btn" id="npSave">Save</button></div>',function(){bindPasswordToggles(modalBox);document.getElementById("npSave").onclick=function(){var a=document.getElementById("np1").value;var b=document.getElementById("np2").value;if(a.length<4){document.getElementById("npMsg").textContent="Password too short.";return;}if(a!==b){document.getElementById("npMsg").textContent="Passwords do not match.";return;}user.password=a;saveDB(DB);closeModal();alertDialog("Password updated","You can now login. Your username is: <b>"+esc(user.username||"")+"</b>","OK",function(){state.view="home";render();});};});
+  };
+}
+
+var fileInput=document.getElementById("globalFileInput");var pendingPhotoSlot=-1;
+fileInput.addEventListener("change",function(e){var f=e.target.files[0];if(!f||pendingPhotoSlot<0)return;var reader=new FileReader();reader.onload=function(){if(!state.regData.photos)state.regData.photos=[];if(pendingPhotoSlot<state.regData.photos.length)state.regData.photos[pendingPhotoSlot]=reader.result;else state.regData.photos.push(reader.result);pendingPhotoSlot=-1;fileInput.value="";redrawPhotoGrid();};reader.onerror=function(){pendingPhotoSlot=-1;fileInput.value="";};reader.readAsDataURL(f);});
+function redrawPhotoGrid(){var grid=document.getElementById("imgGrid");if(!grid)return;var photos=state.regData.photos||[];grid.innerHTML="";for(var i=0;i<5;i++){var slot=document.createElement("div");slot.className="img-slot";slot.dataset.idx=i;if(photos[i]){slot.innerHTML='<img src="'+photos[i]+'" alt=""/><button class="rm" data-rm="'+i+'" type="button">&times;</button>';if(i<3)slot.innerHTML+='<div class="req-tag">Required</div>';}else{slot.innerHTML='<span>+</span>';slot.innerHTML+='<div class="req-tag" style="color:'+(i<3?"var(--accent-2)":"var(--muted)")+'">'+(i<3?"Required":"Optional")+'</div>';}grid.appendChild(slot);}grid.querySelectorAll(".img-slot").forEach(function(slot){slot.addEventListener("click",function(e){var rmBtn=e.target.closest(".rm");if(rmBtn){e.stopPropagation();state.regData.photos.splice(+rmBtn.dataset.rm,1);redrawPhotoGrid();return;}pendingPhotoSlot=+slot.dataset.idx;fileInput.click();});});}
+
+function renderRegister(app){
+  if(state.regStep===0){app.innerHTML='<div class="card"><div class="section-title" style="margin-top:0">Registration - Eligibility Check</div><p class="muted">Before you register, you must read a few short notices and pass a 5-question JW knowledge check.</p><button class="btn" id="startReg">Start Eligibility Check</button></div>';document.getElementById("startReg").onclick=function(){runPopups(0,function(){runQuiz(function(){},function(){});});};return;}
+
+  if(state.regStep===1){var d=state.regData;var pct=33;
+    app.innerHTML='<div class="card"><div class="section-title" style="margin-top:0">Step 1 of 3 - Account Details</div><div class="progress-wrap"><div class="progress-label"><span>Registration progress</span><span>'+pct+'%</span></div><div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div></div><div class="row"><div><label>Full Name *</label><input type="text" id="r_name" value="'+esc(d.name||"")+'"/></div><div><label>Username *</label><input type="text" id="r_username" value="'+esc(d.username||"")+'" placeholder="unique username"/></div></div><div class="row"><div><label>Email *</label><input type="email" id="r_email" value="'+esc(d.email||"")+'"/></div><div><label>Password *</label>'+makePasswordField("r_pass","min 4 characters")+'</div></div><div class="row"><div><label>Date of Birth *</label><input type="date" id="r_dob" value="'+esc(d.dob||"")+'"/></div><div><label>Gender *</label><select id="r_gender">'+OPT.gender.map(function(o){return '<option '+(d.gender===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Baptism Status *</label><select id="r_baptized"><option value="yes" '+(d.baptized==="yes"?"selected":"")+'>Baptized publisher</option><option value="no" '+(d.baptized==="no"?"selected":"")+'>Unbaptized (not eligible)</option></select></div></div><div class="divider"></div><div class="section-title">Location</div><div class="row"><div><label>Country of Origin</label><select id="r_origin">'+COUNTRIES.map(function(c){return '<option '+(d.origin===c?"selected":"")+'>'+c+'</option>';}).join("")+'</select></div><div><label>Country of Birth</label><select id="r_birthCountry">'+COUNTRIES.map(function(c){return '<option '+(d.birthCountry===c?"selected":"")+'>'+c+'</option>';}).join("")+'</select></div></div><div class="row"><div><label>State / Region</label><input type="text" id="r_state" value="'+esc(d.state||"")+'"/></div><div><label>City</label><input type="text" id="r_city" value="'+esc(d.city||"")+'"/></div></div><div class="row"><div><label>Kingdom Hall Location</label><input type="text" id="r_kh" value="'+esc(d.kh||"")+'" placeholder="e.g., 123 Main St, City"/></div><div><label>Congregation Name</label><input type="text" id="r_cong" value="'+esc(d.cong||"")+'"/></div></div><div class="divider"></div><div class="section-title">About You</div><div class="row"><div><label>You Are</label><select id="r_youAre">'+OPT.youAre.map(function(o){return '<option '+(d.youAre===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Looking For</label><select id="r_lookingFor">'+OPT.lookingFor.map(function(o){return '<option '+(d.lookingFor===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Relationship Status</label><select id="r_relStatus">'+OPT.relationshipStatus.map(function(o){return '<option '+(d.relStatus===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="row"><div><label>Ethnicity</label><select id="r_ethnicity">'+OPT.ethnicity.map(function(o){return '<option '+(d.ethnicity===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Home Language</label><input type="text" id="r_homeLang" value="'+esc(d.homeLang||"")+'" placeholder="e.g., English, Yoruba, Spanish"/></div><div><label>Other Languages</label><input type="text" id="r_otherLang" value="'+esc(d.otherLang||"")+'" placeholder="comma separated"/></div></div><div class="row"><div><label>Religion</label><select id="r_religion">'+OPT.religion.map(function(o){return '<option '+(d.religion===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Serving As</label><select id="r_servingAs">'+OPT.servingAs.map(function(o){return '<option '+(d.servingAs===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Occupation</label><select id="r_occupation">'+OPT.occupationList.map(function(o){return '<option '+(d.occupation===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="row"><div><label>Education</label><select id="r_education">'+OPT.education.map(function(o){return '<option '+(d.education===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Income</label><select id="r_income">'+OPT.income.map(function(o){return '<option '+(d.income===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Have Children</label><select id="r_haveChildren">'+OPT.haveChildren.map(function(o){return '<option '+(d.haveChildren===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="row"><div><label>Want Children</label><select id="r_wantChildren">'+OPT.wantChildren.map(function(o){return '<option '+(d.wantChildren===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Daily Diet</label><select id="r_diet">'+OPT.diet.map(function(o){return '<option '+(d.diet===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Smoking</label><select id="r_smoking">'+OPT.smoking.map(function(o){return '<option '+(d.smoking===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="row"><div><label>Drinking</label><select id="r_drinking">'+OPT.drinking.map(function(o){return '<option '+(d.drinking===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="divider"></div><div class="section-title">Physical Description</div><div class="row"><div><label>Height</label><select id="r_height">'+OPT.height.map(function(o){return '<option '+(d.height===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Body Type</label><select id="r_bodyType">'+OPT.bodyType.map(function(o){return '<option '+(d.bodyType===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Looks</label><select id="r_looks">'+OPT.looks.map(function(o){return '<option '+(d.looks===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="row"><div><label>Hair Colour</label><select id="r_hairColor">'+OPT.hairColor.map(function(o){return '<option '+(d.hairColor===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div><div><label>Eye Colour</label><select id="r_eyeColor">'+OPT.eyeColor.map(function(o){return '<option '+(d.eyeColor===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select></div></div><div class="divider"></div><div class="section-title">Health &amp; Personality</div><div><label>Personality (short description)</label><textarea id="r_personality" placeholder="e.g., calm, spiritual, enjoys field service">'+esc(d.personality||"")+'</textarea></div><div><label>Health information (optional)</label><textarea id="r_health" placeholder="Anything you wish a potential mate to know about your health">'+esc(d.health||"")+'</textarea></div><div class="divider"></div><div class="section-title">Social Handles (shared only on request)</div><div class="row"><div><label>Facebook</label><input type="text" id="r_fb" value="'+esc(d.fb||"")+'" placeholder="@handle or URL"/></div><div><label>Instagram</label><input type="text" id="r_ig" value="'+esc(d.ig||"")+'" placeholder="@handle"/></div></div><div class="row"><div><label>TikTok</label><input type="text" id="r_tt" value="'+esc(d.tt||"")+'" placeholder="@handle"/></div><div><label>X (Twitter)</label><input type="text" id="r_x" value="'+esc(d.x||"")+'" placeholder="@handle"/></div></div><div class="divider"></div><div class="section-title">Security Questions (for forgot password)</div><p class="muted small">Pick 3 questions only you can answer. Keep the answers private.</p><div id="sqArea"></div><div id="rMsg" class="error"></div><div class="flex" style="margin-top:14px"><button class="btn ghost" id="rBack">Back</button><button class="btn" id="rNext">Next: Mate Preferences &rarr;</button></div></div>';
+    bindPasswordToggles(app);
+    var sqArea=document.getElementById("sqArea");var existing=d.securityQuestions||[];
+    for(var i=0;i<3;i++){var cur=existing[i]||{question:"",answer:""};var opts=SECURITY_QUESTIONS.map(function(q){return '<option '+(cur.question===q?"selected":"")+'>'+esc(q)+'</option>';}).join("");var div=document.createElement("div");div.className="row";div.style.marginBottom="8px";div.innerHTML='<div style="flex:2"><label>Security Question '+(i+1)+'</label><select class="sq-q">'+opts+'</select></div><div style="flex:1"><label>Your Answer</label><input type="text" class="sq-a" value="'+esc(cur.answer||"")+'" placeholder="your answer"/></div>';sqArea.appendChild(div);}
+    document.getElementById("rBack").onclick=function(){state.regStep=0;render();};
+    document.getElementById("rNext").onclick=function(){var btn=document.getElementById("rNext");var data={name:document.getElementById("r_name").value.trim(),username:document.getElementById("r_username").value.trim(),email:document.getElementById("r_email").value.trim(),password:document.getElementById("r_pass").value,dob:document.getElementById("r_dob").value,gender:document.getElementById("r_gender").value,baptized:document.getElementById("r_baptized").value,origin:document.getElementById("r_origin").value,birthCountry:document.getElementById("r_birthCountry").value,state:document.getElementById("r_state").value.trim(),city:document.getElementById("r_city").value.trim(),kh:document.getElementById("r_kh").value.trim(),cong:document.getElementById("r_cong").value.trim(),youAre:document.getElementById("r_youAre").value,lookingFor:document.getElementById("r_lookingFor").value,relStatus:document.getElementById("r_relStatus").value,ethnicity:document.getElementById("r_ethnicity").value,homeLang:document.getElementById("r_homeLang").value.trim(),otherLang:document.getElementById("r_otherLang").value.trim(),religion:document.getElementById("r_religion").value,servingAs:document.getElementById("r_servingAs").value,occupation:document.getElementById("r_occupation").value,education:document.getElementById("r_education").value,income:document.getElementById("r_income").value,haveChildren:document.getElementById("r_haveChildren").value,wantChildren:document.getElementById("r_wantChildren").value,diet:document.getElementById("r_diet").value,smoking:document.getElementById("r_smoking").value,drinking:document.getElementById("r_drinking").value,height:document.getElementById("r_height").value,bodyType:document.getElementById("r_bodyType").value,looks:document.getElementById("r_looks").value,hairColor:document.getElementById("r_hairColor").value,eyeColor:document.getElementById("r_eyeColor").value,personality:document.getElementById("r_personality").value.trim(),health:document.getElementById("r_health").value.trim(),fb:document.getElementById("r_fb").value.trim(),ig:document.getElementById("r_ig").value.trim(),tt:document.getElementById("r_tt").value.trim(),x:document.getElementById("r_x").value.trim()};var sqs=[];document.querySelectorAll("#sqArea .row").forEach(function(r){sqs.push({question:r.querySelector(".sq-q").value,answer:r.querySelector(".sq-a").value.trim()});});data.securityQuestions=sqs;var msg=document.getElementById("rMsg");
+      if(!data.name||!data.username||!data.email||!data.password||!data.dob){msg.textContent="Please fill all required fields (*).";return;}if(data.password.length<4){msg.textContent="Password too short (min 4).";return;}if(data.baptized!=="yes"){msg.textContent="Only baptized publishers may register.";return;}if(data.relStatus==="Married (not eligible)"){msg.textContent="Married members may not register.";return;}if(data.religion!=="Jehovah's Witness (baptized)"){msg.textContent="Only baptized Jehovah's Witnesses may register.";return;}var age=ageFromDob(data.dob);if(age<18){msg.textContent="You must be at least 18 to register.";return;}if(DB.users.some(function(u){return u.username.toLowerCase()===data.username.toLowerCase();})){msg.textContent="Username already taken.";return;}if(DB.users.some(function(u){return u.email.toLowerCase()===data.email.toLowerCase();})){msg.textContent="Email already registered.";return;}if(!sqs.every(function(s){return s.question&&s.answer;})){msg.textContent="Please pick 3 security questions and provide answers.";return;}
+      setBtnLoading(btn,true,"Saving");withProgress(function(){state.regData=Object.assign({},state.regData,data);state.regStep=2;return{ok:true};},function(pct){btn.innerHTML='<span class="spinner"></span> '+pct+"%";}).then(function(){setBtnLoading(btn,false);render();});};
+    return;}
+
+  if(state.regStep===2){var d2=state.regData;if(!d2.photos)d2.photos=[];var mate=d2.mate||{};var pct2=66;
+    var fields=[["location","Location (Anywhere in the World or specific)","text","Anywhere in the World"],["gender","Gender","select",OPT.gender],["ageMin","Minimum Age","number",18],["ageMax","Maximum Age","number",99],["height","Height","select",OPT.height],["bodyType","Body Type","select",OPT.bodyType],["looks","Looks","select",OPT.looks],["hairColor","Hair Colour","select",OPT.hairColor],["eyeColor","Eye Colour","select",OPT.eyeColor],["hasPhoto","Has a Photo","select",["Any","Yes","No"]],["ethnicity","Ethnicity","select",OPT.ethnicity],["income","Income","select",OPT.income]];
+    var html='<div class="card"><div class="section-title" style="margin-top:0">Step 2 of 3 - Your Ideal Mate</div><div class="progress-wrap"><div class="progress-label"><span>Registration progress</span><span>'+pct2+'%</span></div><div class="progress-bar"><div class="progress-fill" style="width:'+pct2+'%"></div></div></div><p class="muted small">For each preference, set the value and use the slider to mark how important it is to you.</p>';
+    fields.forEach(function(f){var key=f[0],label=f[1],type=f[2],opts=f[3];html+='<div class="row" style="align-items:end"><div style="flex:2"><label>'+label+'</label>';if(type==="select"){html+='<select id="m_'+key+'">'+opts.map(function(o){return '<option '+(mate[key]===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select>';}else if(type==="number"){html+='<input type="number" id="m_'+key+'" value="'+esc(mate[key]||opts)+'"/>';}else{html+='<input type="text" id="m_'+key+'" value="'+esc(mate[key]||opts)+'"/>';}html+='</div><div style="flex:2"><label>Importance</label><div class="slider-wrap"><input type="range" min="0" max="4" step="1" value="'+(mate[key+"_imp"]||2)+'" id="m_'+key+'_imp"/><div class="slider-label" id="m_'+key+'_lbl">'+OPT.importance[mate[key+"_imp"]||2]+'</div></div></div></div>';});
+    html+='<label>Describe your ideal mate (optional)</label><textarea id="m_ideal" placeholder="Spiritual goals, personality, interests...">'+esc(mate.ideal||"")+'</textarea><div class="divider"></div><div class="section-title">Profile Photos (3-5 images)</div><p class="muted small">Tap a slot to upload. <b>First 3 are required</b>. You can add up to 5 total.</p><div class="img-grid" id="imgGrid"></div><div class="row" style="margin-top:10px"><div><label>Default photo visibility</label><select id="m_photoVis"><option value="public" '+(mate.photoVis!=="favorites"?"selected":"")+'>Public (everyone can see)</option><option value="favorites" '+(mate.photoVis==="favorites"?"selected":"")+'>Favorites only (only starred users)</option></select></div></div><div id="rMsg" class="error"></div><div class="flex" style="margin-top:14px"><button class="btn ghost" id="rBack">Back</button><button class="btn" id="rNext">Next: Review &amp; Create &rarr;</button></div></div>';
+    app.innerHTML=html;
+    fields.forEach(function(f){var key=f[0];var sl=document.getElementById("m_"+key+"_imp");var lbl=document.getElementById("m_"+key+"_lbl");sl.oninput=function(){lbl.textContent=OPT.importance[+sl.value];};});
+    redrawPhotoGrid();
+    document.getElementById("rBack").onclick=function(){state.regStep=1;render();};
+    document.getElementById("rNext").onclick=function(){var photos=state.regData.photos||[];var msg=document.getElementById("rMsg");if(photos.length<3){msg.textContent="Please upload at least 3 photos (the first 3 slots are required).";var g=document.getElementById("imgGrid");if(g)window.scrollTo({top:g.offsetTop-100,behavior:"smooth"});return;}var btn=document.getElementById("rNext");setBtnLoading(btn,true,"Preparing");withProgress(function(){var mateData={};fields.forEach(function(f){var key=f[0];var el=document.getElementById("m_"+key);mateData[key]=el.type==="number"?+el.value:el.value;mateData[key+"_imp"]=+document.getElementById("m_"+key+"_imp").value;});mateData.ideal=document.getElementById("m_ideal").value.trim();mateData.photoVis=document.getElementById("m_photoVis").value;state.regData.mate=mateData;state.regStep=3;return{ok:true};},function(p){btn.innerHTML='<span class="spinner"></span> '+p+"%";}).then(function(){setBtnLoading(btn,false);render();});};
+    return;}
+
+  if(state.regStep===3){var d3=state.regData;
+    app.innerHTML='<div class="card"><div class="section-title" style="margin-top:0">Step 3 of 3 - Review &amp; Create Account</div><div class="progress-wrap"><div class="progress-label"><span>Registration progress</span><span>100%</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div><p class="muted">Please review your details below. Once you create your account, you can log in any time and all your data will be retained.</p><div class="grid cols-2"><div><div class="section-title" style="margin-top:0">Account</div><div><b>Name:</b> '+esc(d3.name)+'</div><div><b>Username:</b> '+esc(d3.username)+'</div><div><b>Email:</b> '+esc(d3.email)+'</div><div><b>DOB:</b> '+esc(d3.dob)+' (age '+ageFromDob(d3.dob)+')</div><div><b>Gender:</b> '+esc(d3.gender)+'</div></div><div><div class="section-title" style="margin-top:0">Location</div><div><b>Origin:</b> '+esc(d3.origin)+'</div><div><b>City:</b> '+esc(d3.city||"-")+'</div><div><b>Congregation:</b> '+esc(d3.cong||"-")+'</div></div></div><div class="divider"></div><div class="section-title">Photos ('+(d3.photos||[]).length+' uploaded)</div><div class="img-grid" id="reviewGrid"></div><div id="rMsg" class="error"></div><div class="flex" style="margin-top:14px"><button class="btn ghost" id="rBack">Back</button><button class="btn" id="rFinish">Create Account</button></div></div>';
+    var rg=document.getElementById("reviewGrid");(d3.photos||[]).forEach(function(p){var s=document.createElement("div");s.className="img-slot";s.style.cursor="default";s.innerHTML='<img src="'+p+'"/>';rg.appendChild(s);});
+    document.getElementById("rBack").onclick=function(){state.regStep=2;render();};
+    document.getElementById("rFinish").onclick=function(){var btn=document.getElementById("rFinish");setBtnLoading(btn,true,"Creating");withProgress(function(){var data=Object.assign({},d3);data.photos=(data.photos||[]).slice(0,5);data.createdAt=Date.now();data.id=uid();data.favorites=[];data.status="single";data.suspended=false;DB.users.push(data);saveDB(DB);return{user:data};},function(p){btn.innerHTML='<span class="spinner"></span> '+p+"%";}).then(function(res){setBtnLoading(btn,false);clearSession();state.auth=false;state.me=null;state.regData={};state.regStep=0;state.view="home";render();setTimeout(function(){alertDialog("Account Created!","Your account has been successfully created and all your details are securely saved.<br><br><b>Now you can log in.</b>","Go to Login",function(){openLoginPopup();});},400);});};
+    return;}
+}
+
+function renderHome(app){var me=state.me;if(!me)return renderLanding(app);var others=DB.users.filter(function(u){return u.id!==me.id&&!u.suspended&&u.gender!==me.gender;});var newMembers=others.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);}).slice(0,6);
+  app.innerHTML='<div class="hero"><h1>Welcome back, '+esc((me.name||"").split(" ")[0])+'</h1><p>Remember: you have <b>5 messages only</b> per conversation. Use them wisely. If you\'re ready, you can request the other person\'s contact details &mdash; they must agree before anything is shared.</p><div class="hero-actions"><button class="btn" id="goBrowse">Browse Profiles</button><button class="btn ghost" id="goMsg">Messages</button></div></div><div class="section-title">New Members</div><div class="grid cols-3" id="newGrid"></div><div class="section-title" style="margin-top:22px">Your Favorites</div><div class="grid cols-3" id="favGrid"></div>';
+  var ng=document.getElementById("newGrid");if(newMembers.length===0)ng.innerHTML='<div class="muted" style="font-family:var(--font-serif);font-style:italic;padding:20px;text-align:center">No other members of the opposite gender yet.</div>';newMembers.forEach(function(u){ng.appendChild(profileCard(u));});
+  var fg=document.getElementById("favGrid");var favs=DB.users.filter(function(u){return (me.favorites||[]).includes(u.id)&&u.gender!==me.gender;});if(favs.length===0)fg.innerHTML='<div class="muted" style="font-family:var(--font-serif);font-style:italic;padding:20px;text-align:center">You haven\'t starred anyone yet. Browse profiles and tap the star.</div>';favs.forEach(function(u){fg.appendChild(profileCard(u));});
+  document.getElementById("goBrowse").onclick=function(){state.view="browse";render();};document.getElementById("goMsg").onclick=function(){state.view="messages";render();};}
+
+function profileCard(u){var card=document.createElement("div");card.className="profile-card";var mainImg=(u.photos&&u.photos[0])||"";var me=state.me;var canSeePhotos=(u.mate&&u.mate.photoVis==="favorites")?((me.favorites||[]).includes(u.id)||(u.favorites||[]).includes(me.id)||u.id===me.id):true;var imgHtml=mainImg&&canSeePhotos?'<img src="'+mainImg+'" alt=""/>':'<div class="no-img">'+(mainImg&&!canSeePhotos?"Photos: favorites only":"No photo")+'</div>';
+  card.innerHTML='<div class="img-wrap">'+imgHtml+'</div><div class="body"><div class="name">'+esc(u.name)+' <span class="star '+((me.favorites||[]).includes(u.id)?"":"off")+'" data-uid="'+u.id+'">&#9733;</span></div><div class="meta">'+esc(u.youAre||"")+', '+(ageFromDob(u.dob)||"-")+', '+esc(u.city||"")+(u.city&&u.origin?", "+esc(u.origin):esc(u.origin||""))+'</div><div class="badges"><span class="badge pink">'+esc(u.servingAs||"Publisher")+'</span><span class="badge">'+esc(u.occupation||"")+'</span><span class="badge gold">'+esc(u.relStatus||"Single")+'</span></div><div class="flex" style="margin-top:10px"><button class="btn sm" data-act="view" data-uid="'+u.id+'">View</button><button class="btn sm ghost" data-act="msg" data-uid="'+u.id+'">Message</button></div></div>';
+  card.querySelector(".star").onclick=function(e){e.stopPropagation();toggleFavorite(u.id);};
+  card.querySelectorAll("button[data-act]").forEach(function(b){b.onclick=function(){if(b.dataset.act==="view"){state.viewingProfile=u.id;state.view="profile";render();}else{showDonationPopup(function(){state.chatWith=u.id;state.view="messages";render();});}};});
+  return card;}
+function toggleFavorite(id){var me=state.me;me.favorites=me.favorites||[];if(me.favorites.includes(id))me.favorites=me.favorites.filter(function(x){return x!==id;});else me.favorites.push(id);var u=DB.users.find(function(x){return x.id===me.id;});if(u)u.favorites=me.favorites;saveDB(DB);render();}
+
+function renderBrowse(app){var me=state.me;if(!me)return renderLanding(app);var all=DB.users.filter(function(u){return u.id!==me.id&&!u.suspended&&u.gender!==me.gender;});
+  app.innerHTML='<div class="card"><div class="section-title" style="margin-top:0">Browse Profiles</div><div class="row"><div><label>Country</label><select id="f_origin"><option value="">Any</option>'+COUNTRIES.map(function(c){return '<option>'+c+'</option>';}).join("")+'</select></div><div><label>Serving As</label><select id="f_serving"><option value="">Any</option>'+OPT.servingAs.map(function(o){return '<option>'+o+'</option>';}).join("")+'</select></div><div><label>Age Min</label><input type="number" id="f_ageMin" placeholder="e.g., 22"/></div><div><label>Age Max</label><input type="number" id="f_ageMax" placeholder="e.g., 40"/></div></div><div class="flex" style="margin-top:10px"><button class="btn ghost" id="clearF">Clear</button><button class="btn" id="applyF">Apply Filters</button></div></div><div class="grid cols-3" id="browseGrid" style="margin-top:14px"></div>';
+  function draw(list){var g=document.getElementById("browseGrid");g.innerHTML="";if(list.length===0){g.innerHTML='<div class="muted" style="font-family:var(--font-serif);font-style:italic;padding:20px;text-align:center">No profiles match.</div>';return;}list.forEach(function(u){g.appendChild(profileCard(u));});}
+  draw(all);
+  document.getElementById("applyF").onclick=function(){var btn=document.getElementById("applyF");setBtnLoading(btn,true,"Filtering");withProgress(function(){var o=document.getElementById("f_origin").value;var s=document.getElementById("f_serving").value;var aMin=+document.getElementById("f_ageMin").value||0;var aMax=+document.getElementById("f_ageMax").value||200;return all.filter(function(u){if(o&&u.origin!==o)return false;if(s&&u.servingAs!==s)return false;var age=ageFromDob(u.dob);if(age<aMin||age>aMax)return false;return true;});},function(p){btn.innerHTML='<span class="spinner"></span> '+p+"%";}).then(function(filtered){setBtnLoading(btn,false);draw(filtered);});};
+  document.getElementById("clearF").onclick=function(){["f_origin","f_serving","f_ageMin","f_ageMax"].forEach(function(id){document.getElementById(id).value="";});draw(all);};}
+
+function renderProfileView(app){var me=state.me;if(!me)return renderLanding(app);var u=DB.users.find(function(x){return x.id===state.viewingProfile;});if(!u){app.innerHTML='<div class="card">Profile not found.</div>';return;}var isFav=(me.favorites||[]).includes(u.id);var canSeePhotos=(u.mate&&u.mate.photoVis==="favorites")?isFav||(u.favorites||[]).includes(me.id):true;var photos=u.photos||[];var photosHtml=photos.length?(canSeePhotos?'<div class="img-grid">'+photos.map(function(p){return '<div class="img-slot" style="cursor:default"><img src="'+p+'"/></div>';}).join("")+'</div>':'<div class="muted">This member\'s photos are visible to favorites only.</div>'):'<div class="muted">No photos.</div>';var mate=u.mate||{};function impLabel(k){return OPT.importance[mate[k+"_imp"]||2];}
+  app.innerHTML='<div class="card"><div class="flex between"><div style="flex:1;min-width:0"><div class="section-title" style="margin:0">'+esc(u.name)+' <span class="star '+(isFav?"":"off")+'" id="starBtn">&#9733;</span></div><div class="muted">'+esc(u.youAre||"")+', '+(ageFromDob(u.dob)||"-")+', '+esc(u.city||"")+(u.city&&u.origin?", "+esc(u.origin):esc(u.origin||""))+'</div></div><div class="flex"><button class="btn sm" id="msgBtn">Message</button><button class="flag-btn" id="flagBtn">Red Flag</button><button class="btn sm ghost" id="backBtn">Back</button></div></div><div class="divider"></div><div class="section-title">Photos</div>'+photosHtml+'<div class="divider"></div><div class="grid cols-2"><div><div class="section-title" style="margin-top:0">About</div><div><b>Looking for:</b> '+esc(u.lookingFor||"")+'</div><div><b>Relationship Status:</b> '+esc(u.relStatus||"")+'</div><div><b>Serving As:</b> '+esc(u.servingAs||"")+'</div><div><b>Occupation:</b> '+esc(u.occupation||"")+'</div><div><b>Education:</b> '+esc(u.education||"")+'</div><div><b>Income:</b> '+esc(u.income||"")+'</div><div><b>Ethnicity:</b> '+esc(u.ethnicity||"")+'</div><div><b>Home Language:</b> '+esc(u.homeLang||"")+'</div><div><b>Other Languages:</b> '+esc(u.otherLang||"")+'</div><div><b>Have Children:</b> '+esc(u.haveChildren||"")+'</div><div><b>Want Children:</b> '+esc(u.wantChildren||"")+'</div><div><b>Diet:</b> '+esc(u.diet||"")+'</div><div><b>Smoking:</b> '+esc(u.smoking||"")+'</div><div><b>Drinking:</b> '+esc(u.drinking||"")+'</div></div><div><div class="section-title" style="margin-top:0">Physical</div><div><b>Height:</b> '+esc(u.height||"")+'</div><div><b>Body Type:</b> '+esc(u.bodyType||"")+'</div><div><b>Looks:</b> '+esc(u.looks||"")+'</div><div><b>Hair:</b> '+esc(u.hairColor||"")+'</div><div><b>Eyes:</b> '+esc(u.eyeColor||"")+'</div><div class="divider"></div><div class="section-title" style="margin-top:0">Personality</div><div>'+esc(u.personality||"-")+'</div><div class="divider"></div><div class="section-title" style="margin-top:0">Health</div><div>'+esc(u.health||"-")+'</div></div></div><div class="divider"></div><div class="section-title">What they\'re looking for</div><div class="grid cols-2">'+[["Location",mate.location,impLabel("location")],["Gender",mate.gender,impLabel("gender")],["Age",(mate.ageMin||"-")+" - "+(mate.ageMax||"-"),impLabel("ageMin")],["Height",mate.height,impLabel("height")],["Body Type",mate.bodyType,impLabel("bodyType")],["Looks",mate.looks,impLabel("looks")],["Hair Colour",mate.hairColor,impLabel("hairColor")],["Eye Colour",mate.eyeColor,impLabel("eyeColor")],["Has a Photo",mate.hasPhoto,impLabel("hasPhoto")],["Ethnicity",mate.ethnicity,impLabel("ethnicity")],["Income",mate.income,impLabel("income")]].map(function(r){return '<div><b>'+esc(r[0])+':</b> '+esc(r[1]||"-")+' <span class="pill">'+esc(r[2])+'</span></div>';}).join("")+'</div>'+(mate.ideal?'<div style="margin-top:10px"><b>Ideal mate:</b> '+esc(mate.ideal)+'</div>':"")+'<div class="divider"></div><div class="section-title">Congregation &amp; Location</div><div><b>Country of Origin:</b> '+esc(u.origin||"")+'</div><div><b>Country of Birth:</b> '+esc(u.birthCountry||"")+'</div><div><b>State:</b> '+esc(u.state||"-")+'</div><div><b>City:</b> '+esc(u.city||"-")+'</div><div><b>Congregation:</b> '+esc(u.cong||"-")+'</div><div><b>Kingdom Hall:</b> '+esc(u.kh||"-")+'</div><div class="hint">Social handles (Facebook, Instagram, TikTok, X) are shared only on request.</div></div>';
+  document.getElementById("backBtn").onclick=function(){state.view="browse";render();};document.getElementById("starBtn").onclick=function(){toggleFavorite(u.id);};document.getElementById("msgBtn").onclick=function(){showDonationPopup(function(){state.chatWith=u.id;state.view="messages";render();});};
+  document.getElementById("flagBtn").onclick=function(){openModal('<h3>Red Flag this user</h3><p class="muted">Please confirm why you are flagging <b>'+esc(u.name)+'</b>.</p><div class="actions"><button class="btn ghost" id="fCancel">Cancel</button><button class="btn danger" data-reason="married">Flag as Married</button><button class="btn danger" data-reason="removed">Flag as Removed</button></div>');document.getElementById("fCancel").onclick=closeModal;document.querySelectorAll("[data-reason]").forEach(function(b){b.onclick=function(){DB.flags.push({by:me.id,target:u.id,reason:b.dataset.reason,at:Date.now(),resolved:false});saveDB(DB);closeModal();alertDialog("Flag submitted","Thank you. The user will be notified to confirm their status.","OK");};});};}
+
+var MSG_LIMIT=5;
+function chatKey(a,b){return [a,b].sort().join("|");}
+function getThread(meId,otherId){var k=chatKey(meId,otherId);DB.messages[k]=DB.messages[k]||[];return DB.messages[k];}
+function renderMessages(app){var me=state.me;if(!me)return renderLanding(app);var partners=[];Object.keys(DB.messages).forEach(function(k){var parts=k.split("|");if(parts[0]===me.id)partners.push(parts[1]);else if(parts[1]===me.id)partners.push(parts[0]);});var partnerUsers=partners.map(function(id){return DB.users.find(function(u){return u.id===id;});}).filter(Boolean);
+  app.innerHTML='<div class="chat-wrap"><div class="chat-list" id="chatList"></div><div class="chat-main" id="chatMain"><div class="chat-head"><div class="muted">Select a conversation</div></div><div class="chat-body"></div><div class="chat-input"></div></div></div>';
+  var list=document.getElementById("chatList");if(partnerUsers.length===0)list.innerHTML='<div class="muted" style="padding:14px;font-family:var(--font-serif);font-style:italic;text-align:center">No conversations yet. Browse profiles and send a first message.</div>';
+  partnerUsers.forEach(function(u){var thread=getThread(me.id,u.id);var last=thread[thread.length-1];var item=document.createElement("div");item.className="chat-item"+(state.chatWith===u.id?" active":"");var av=(u.photos&&u.photos[0])?'<img src="'+u.photos[0]+'"/>':initials(u.name);item.innerHTML='<div class="av">'+av+'</div><div class="info"><div class="n">'+esc(u.name)+'</div><div class="p">'+(last?esc(last.text):"Start a conversation")+'</div></div>';item.onclick=function(){state.chatWith=u.id;render();};list.appendChild(item);});
+  if(state.chatWith){var u=DB.users.find(function(x){return x.id===state.chatWith;});if(!u){state.chatWith=null;render();return;}var thread=getThread(me.id,u.id);var myCount=thread.filter(function(m){return m.from===me.id&&!m.system;}).length;var theirCount=thread.filter(function(m){return m.from===u.id&&!m.system;}).length;var contactReq=DB.contacts[chatKey(me.id,u.id)];var contactApproved=contactReq&&contactReq.approved;var main=document.getElementById("chatMain");var av=(u.photos&&u.photos[0])?'<img src="'+u.photos[0]+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover"/>':'<div class="av" style="width:40px;height:40px">'+initials(u.name)+'</div>';
+    main.querySelector(".chat-head").innerHTML=av+'<div style="flex:1;min-width:0"><div style="font-weight:700;font-family:var(--font-serif)">'+esc(u.name)+'</div><div class="small muted">You: '+myCount+'/'+MSG_LIMIT+' &bull; Them: '+theirCount+'/'+MSG_LIMIT+'</div></div><div class="flex">'+(!contactApproved?'<button class="btn sm" id="reqContact">Request Contact</button>':'<span class="pill ok-msg">Contact shared &#10003;</span>')+'<button class="btn sm ghost" id="showSamples">Samples</button></div>';
+    var body=main.querySelector(".chat-body");body.innerHTML="";if(thread.length===0)body.innerHTML='<div class="msg sys">Tip: you have only 5 messages to introduce yourself. Be respectful and specific.</div>';
+    var renderOne=function(m){var d=document.createElement("div");if(m.system){d.className="msg sys";d.textContent=m.text;body.appendChild(d);return Promise.resolve();}return decryptMessage(m.text,me.id,u.id).then(function(t){if(m.from===me.id){d.className="msg me";}else{d.className="msg them";}d.textContent=t;body.appendChild(d);});};
+    var chain=Promise.resolve();thread.forEach(function(m){chain=chain.then(function(){return renderOne(m);});});chain.then(function(){body.scrollTop=body.scrollHeight;});
+    var input=main.querySelector(".chat-input");var canSend=myCount<MSG_LIMIT;
+    if(contactApproved){input.innerHTML='<div class="ok-msg">Contact details have been shared. You may continue chatting freely.</div>';}
+    else if(!canSend){input.innerHTML='<div class="muted small" style="font-family:var(--font-serif);font-style:italic;text-align:center">You\'ve used all '+MSG_LIMIT+' messages. Request their contact details &mdash; if they agree, you\'ll continue off-platform.</div>';}
+    else{input.innerHTML='<textarea id="msgText" placeholder="Type a message... ('+(MSG_LIMIT-myCount)+' left)"></textarea><button class="btn" id="sendBtn">Send</button>';document.getElementById("sendBtn").onclick=function(){var t=document.getElementById("msgText").value.trim();if(!t)return;var btn=document.getElementById("sendBtn");setBtnLoading(btn,true,"Sending");encryptMessage(t,me.id,u.id).then(function(enc){thread.push({from:me.id,text:enc,at:Date.now(),encrypted:CRYPTO_OK});DB.messages[chatKey(me.id,u.id)]=thread;saveDB(DB);setTimeout(function(){render();},250);});};}
+    var rc=document.getElementById("reqContact");if(rc)rc.onclick=function(){if(!contactReq){confirmDialog("Request contact details?","You are about to ask <b>"+esc(u.name)+"</b> to share their contact details (Facebook, Instagram, TikTok, X, congregation, state, city, Kingdom Hall). They must agree before anything is shared.",function(){DB.contacts[chatKey(me.id,u.id)]={from:me.id,to:u.id,status:"pending",at:Date.now()};thread.push({from:"system",text:me.name+" requested your contact details.",at:Date.now(),system:true});saveDB(DB);render();});}else if(contactReq.status==="pending"&&contactReq.to===me.id){confirmDialog("Share your contact details?","You are about to share your Facebook, Instagram, TikTok, X, congregation, state, city, and Kingdom Hall with <b>"+esc(u.name)+"</b>.",function(){contactReq.approved=true;contactReq.status="approved";thread.push({from:"system",text:me.name+" shared contact details.",at:Date.now(),system:true});saveDB(DB);render();});}else if(contactReq.status==="pending"){input.innerHTML='<div class="muted small" style="text-align:center">Your request is pending their approval.</div>';}};
+    var ss=document.getElementById("showSamples");if(ss)ss.onclick=function(){openModal('<h3>Sample Messages</h3><p class="muted small">Pick one to use. Remember &mdash; you only have 5 messages.</p><div class="sample-msgs" id="samples"></div><div class="actions"><button class="btn ghost" id="sClose">Close</button></div>');var s=document.getElementById("samples");SAMPLE_MESSAGES.forEach(function(txt){var el=document.createElement("div");el.className="sample-msg";el.textContent=txt;el.onclick=function(){var ta=document.getElementById("msgText");if(ta)ta.value=txt;closeModal();};s.appendChild(el);});document.getElementById("sClose").onclick=closeModal;};}
+}
+
+function renderMe(app){var me=state.me;if(!me)return renderLanding(app);state.viewingProfile=me.id;renderProfileView(app);var flagBtn=document.getElementById("flagBtn");if(flagBtn){flagBtn.textContent="Change Status";flagBtn.onclick=function(){openModal('<h3>Change your relationship status</h3><label>Status</label><select id="stSel">'+OPT.relationshipStatus.map(function(o){return '<option '+(me.relStatus===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select><div class="actions"><button class="btn ghost" id="stCancel">Cancel</button><button class="btn" id="stSave">Save</button></div>');document.getElementById("stCancel").onclick=closeModal;document.getElementById("stSave").onclick=function(){me.relStatus=document.getElementById("stSel").value;var uu=DB.users.find(function(x){return x.id===me.id;});if(uu)uu.relStatus=me.relStatus;saveDB(DB);closeModal();render();};};}}
+
+function renderSettings(app){var me=state.me;if(!me)return renderLanding(app);var myFlags=DB.flags.filter(function(f){return f.target===me.id&&!f.resolved;});
+  app.innerHTML='<div class="card"><div class="section-title" style="margin-top:0">Settings</div><div class="grid cols-2"><div><label>Full Name</label><input type="text" id="s_name" value="'+esc(me.name)+'"/></div><div><label>Username</label><input type="text" id="s_username" value="'+esc(me.username)+'"/></div><div><label>Email</label><input type="email" id="s_email" value="'+esc(me.email)+'"/></div><div><label>New Password (leave blank to keep)</label>'+makePasswordField("s_pass","new password")+'</div></div><div class="divider"></div><div class="section-title">Notifications</div>'+(myFlags.length?'<div class="card" style="background:var(--bg-3)"><b>You have been flagged</b><div class="muted small">Someone reported you as '+myFlags.map(function(f){return f.reason;}).join(" / ")+'. Please confirm your current status.</div><div class="flex" style="margin-top:10px"><button class="btn" id="confirmStatus">I confirm my status</button></div></div>':'<div class="muted small">No flags on your account.</div>')+'<div class="divider"></div><div class="section-title">Danger Zone</div><button class="btn danger" id="delBtn">Delete My Account</button><div class="hint">This permanently removes your profile, messages, and photos.</div><div class="flex" style="margin-top:14px"><button class="btn" id="saveBtn">Save Changes</button></div><div id="sMsg" class="error"></div></div>';
+  bindPasswordToggles(app);
+  document.getElementById("saveBtn").onclick=function(){var btn=document.getElementById("saveBtn");var name=document.getElementById("s_name").value.trim();var username=document.getElementById("s_username").value.trim();var email=document.getElementById("s_email").value.trim();var pass=document.getElementById("s_pass").value;var msg=document.getElementById("sMsg");if(!name||!username||!email){msg.textContent="Name, username, and email are required.";return;}if(DB.users.some(function(u){return u.id!==me.id&&u.username.toLowerCase()===username.toLowerCase();})){msg.textContent="Username taken.";return;}if(DB.users.some(function(u){return u.id!==me.id&&u.email.toLowerCase()===email.toLowerCase();})){msg.textContent="Email taken.";return;}setBtnLoading(btn,true,"Saving");withProgress(function(){me.name=name;me.username=username;me.email=email;if(pass)me.password=pass;var u=DB.users.find(function(x){return x.id===me.id;});if(u)Object.assign(u,me);saveDB(DB);return{ok:true};},function(p){btn.innerHTML='<span class="spinner"></span> '+p+"%";}).then(function(){setBtnLoading(btn,false);msg.classList.remove("error");msg.classList.add("ok-msg");msg.textContent="Saved";});};
+  document.getElementById("delBtn").onclick=function(){confirmDialog("Delete your account?","This cannot be undone. All your data will be removed.",function(){var btn=document.getElementById("delBtn");setBtnLoading(btn,true,"Deleting");withProgress(function(){DB.users=DB.users.filter(function(u){return u.id!==me.id;});Object.keys(DB.messages).forEach(function(k){if(k.indexOf(me.id)>=0)delete DB.messages[k];});DB.flags=DB.flags.filter(function(f){return f.target!==me.id&&f.by!==me.id;});saveDB(DB);return{ok:true};},function(p){btn.innerHTML='<span class="spinner"></span> '+p+"%";}).then(function(){clearSession();state.auth=false;state.me=null;state.view="home";render();});},"Delete","Cancel");};
+  var cf=document.getElementById("confirmStatus");if(cf)cf.onclick=function(){openModal('<h3>Confirm your current status</h3><label>Relationship Status</label><select id="cfSt">'+OPT.relationshipStatus.map(function(o){return '<option '+(me.relStatus===o?"selected":"")+'>'+o+'</option>';}).join("")+'</select><label>Am I removed from the congregation?</label><select id="cfRm"><option value="no">No</option><option value="yes">Yes</option></select><div class="actions"><button class="btn" id="cfSave">Submit</button></div>');document.getElementById("cfSave").onclick=function(){me.relStatus=document.getElementById("cfSt").value;var removed=document.getElementById("cfRm").value==="yes";var u=DB.users.find(function(x){return x.id===me.id;});if(u){u.relStatus=me.relStatus;if(removed||me.relStatus==="Married (not eligible)")u.suspended=true;}DB.flags.filter(function(f){return f.target===me.id;}).forEach(function(f){f.resolved=true;});saveDB(DB);closeModal();alertDialog("Thank you","Your response has been recorded.","OK");};};}
+
+(function init(){try{var s=getSession();if(s){var u=DB.users.find(function(x){return x.id===s.id;});if(u){state.auth=true;state.me=u;state.view="home";}}render();}catch(err){console.error(err);document.getElementById("app").innerHTML='<div class="card"><div class="section-title">App failed to start</div><p class="muted">'+esc(err.message)+'</p></div>';}})();
+</script>
+</body>
+</html>
